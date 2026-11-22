@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>GRAM Miner</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#202b39;--panel:#17222e;--blue:#087ef5;--muted:#9caabb;--purple:#9d35ff;--green:#35d49a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.app{max-width:460px;margin:auto;min-height:100dvh;padding:14px 12px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;background:#18232f;border-radius:17px;padding:10px 12px}
+.coin{width:36px;height:36px;border-radius:50%;background:#168cf5;display:grid;place-items:center;font-size:20px;margin-right:10px}
+.balance{display:flex;align-items:center}.small{font-size:12px;color:#b7c2d0}.amount{font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.walletbtn{border:0;background:var(--blue);color:white;border-radius:10px;width:44px;height:38px;font-size:19px}
+.miner-wrap{height:290px;display:grid;place-items:center;margin:16px 0 4px;position:relative}
+.orb{width:min(76vw,270px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 15px #9c35ff88);animation:float 4s ease-in-out infinite}
+.orb svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.orb:after{content:'GRAM';position:absolute;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#d9baff,#8132d5 55%,#35115d);border:2px solid #d6a8ff;box-shadow:0 0 22px #bd6bff99;display:grid;place-items:center;font-weight:900;font-size:17px;color:#f4eaff}
+.mine{text-align:center;font-size:clamp(23px,6vw,30px);font-weight:850;letter-spacing:.6px;font-variant-numeric:tabular-nums;text-shadow:0 0 14px #a84bff55}
+.mine-value{display:inline-block;min-width:10ch;transition:text-shadow .12s ease}
+.rate{text-align:center;color:#b7c2d0;font-size:14px;margin:7px 0 18px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:0;border-radius:15px;background:var(--blue);color:white;padding:14px 8px;font-size:15px;font-weight:750;cursor:pointer}
+.btn:active{transform:scale(.98)}.btn.secondary{background:#243241}.btn.green{background:#138c65}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,460px);display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#18232f;padding:8px 6px max(10px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0}
+.tab{background:transparent;border:0;color:#c2ccd7;padding:7px 0;font-size:12px}.tab b{display:block;font-size:20px;margin-bottom:4px}.tab.active{background:#263444;border-radius:14px;color:#fff}
+.section{display:none;margin-top:18px;background:#18232f;border-radius:18px;padding:18px}.section.active{display:block}.section h2{margin:0 0 12px;font-size:20px}
+.muted{color:var(--muted);line-height:1.5}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pill{background:#243241;border-radius:10px;padding:12px;font-size:13px}
+.notice{margin-top:12px;color:#b9c5d2;font-size:12px;text-align:center;line-height:1.5}
+.gate{margin-top:16px;background:linear-gradient(145deg,#1c2d40,#18232f);border:1px solid #39506a;border-radius:18px;padding:18px;text-align:center}
+.gate h2{margin:0 0 8px}.gate p{color:#b7c2d0;line-height:1.5;font-size:13px}
+.gate .btn{width:100%;margin-top:8px}.gate-status{font-size:12px;color:#ffd27a;min-height:18px;margin-top:10px}
+.field{width:100%;background:#243241;border:1px solid #354456;color:white;padding:14px;border-radius:12px;margin:7px 0;font:inherit}
+.note{font-size:12px;color:#a9b6c5;line-height:1.45}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-6px)}}
+</style></head><body>
+<div class="app">
+<header class="top">
+ <div class="balance"><div class="coin">◈</div><div><div class="small">GRAM Balance</div><div class="amount"><span id="claimedBalance">0.00000000</span> GRAM</div></div></div>
+ <button class="walletbtn" onclick="tab('wallet',document.querySelectorAll('.tab')[0])" aria-label="Wallet">▣</button>
+</header>
+<div id="home">
+ <div class="miner-wrap"><div class="orb"><svg viewBox="0 0 300 300" aria-label="GRAM mining turbine"><defs><radialGradient id="g"><stop stop-color="#e8baff"/><stop offset=".55" stop-color="#9c36ff"/><stop offset="1" stop-color="#3b1268"/></radialGradient><linearGradient id="blade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9c5ff"/><stop offset=".35" stop-color="#a84bff"/><stop offset=".8" stop-color="#55118f"/><stop offset="1" stop-color="#d9a3ff"/></linearGradient></defs><circle cx="150" cy="150" r="145" fill="#351052" stroke="#b96aff" stroke-width="4"/><circle cx="150" cy="150" r="130" fill="url(#g)" stroke="#d6a0ff" stroke-width="3"/><g transform="translate(150 150)"><g id="blades"></g><circle r="45" fill="#6621a5" stroke="#e4b8ff" stroke-width="4"/><circle r="34" fill="url(#g)" stroke="#c887ff" stroke-width="2"/><text y="9" text-anchor="middle" font-size="31" font-weight="900" fill="#f3dcff">◈</text></g></svg></div></div>
+ <div class="mine"><span id="pending" class="mine-value">0.00000000</span> GRAM</div>
+ <div class="rate"><span style="color:var(--green)">●</span> <span id="rate">66.5</span> GH/s ⚡</div>
+ <div class="actions"><button class="btn" id="claimBtn" onclick="claim()" disabled>▤ &nbsp; Claim</button><button class="btn secondary" onclick="showWithdrawNotice()">▣ &nbsp; Withdraw</button></div>
+ <div class="notice" id="notice">Mining has not started yet.</div>
+ <div class="gate" id="gate">
+  <h2>🔒 Unlock mining</h2>
+  <p>Join our official Telegram channel first. After joining, return here and verify your subscription. Mining starts only after successful verification.</p>
+  <a class="btn" id="joinChannel" href="https://t.me/gram_miner_news" target="_blank" rel="noopener" style="display:block;text-decoration:none">📢 Join @gram_miner_news</a>
+  <button class="btn green" id="verifyBtn" onclick="startMining()">✓ Check subscription & Start mining</button>
+  <div class="gate-status" id="gateStatus"></div>
+ </div>
+</div>
+<section class="section" id="wallet">
+ <h2>GRAM Wallet</h2>
+ <div class="pill row"><span>Available balance</span><b><span id="walletGram">0.00000000</span> GRAM</b></div>
+ <div class="pill row" style="margin-top:8px"><span>Mining balance</span><b><span id="walletPending">0.00000000</span> GRAM</b></div>
+ <p class="muted">GRAM shown here is an in-app demo balance. Blockchain withdrawals are not enabled.</p>
+ <button class="btn secondary" style="width:100%" onclick="showWithdrawNotice()">Withdrawals coming soon</button>
+</section>
+<section class="section" id="friends">
+ <h2>Friends</h2><p class="muted">Invite friends to discover GRAM Miner.</p>
+ <div class="pill row"><span>Invited friends</span><b id="refCount">0</b></div>
+ <div class="pill row" style="margin-top:8px"><span>Referral rewards earned</span><b><span id="refRewards">0.00000000</span> GRAM</b></div>
+ <p class="note">Earn +0.4 GRAM for every new friend who joins through your referral link.</p>
+ <input class="field" id="refLink" readonly placeholder="Your invite link">
+ <button class="btn" style="width:100%" onclick="copyRef()">Copy referral link</button>
+</section>
+<section class="section" id="more">
+ <h2>More</h2><p class="muted">GRAM Miner · Telegram Mini App</p>
+ <p class="note">Mining rewards in this version are simulated in-app amounts. This app does not connect to TON mining hardware or send real cryptocurrency.</p>
+</section>
+</div>
+<nav class="tabs">
+ <button class="tab" onclick="tab('wallet',this)"><b>▣</b>Wallet</button>
+ <button class="tab" onclick="tab('friends',this)"><b>♟</b>Friends</button>
+ <button class="tab active" onclick="tab('home',this)"><b>◎</b>Home</button>
+ <button class="tab" onclick="tab('more',this)"><b>☷</b>More</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+let state={pending_gram:'0.00000000',claimed_gram:'0.00000000',total_gram:'0.00000000',referral_count:0,mining_started:false};
+let pendingBase=0, pendingAt=Date.now(), miningStarted=false, refreshTimer=null;
+const RATE_PER_SECOND=0.8/86400;
+const headers=()=>{const h={'Content-Type':'application/json'};if(tg?.initData)h['X-Telegram-Init-Data']=tg.initData;else h['X-Dev-User']='local-tester';return h};
+async function api(path,method='GET',body=null){
+ const r=await fetch(path,{method,headers:headers(),body:body?JSON.stringify(body):undefined});
+ const data=await r.json().catch(()=>({detail:'Server error'}));
+ if(!r.ok)throw new Error(data.detail||'Request failed');return data;
+}
+function fmt(v){return Number(v||0).toFixed(8)}
+function currentPending(){
+ if(!miningStarted)return 0;
+ return Math.min(0.8,pendingBase+Math.max(0,(Date.now()-pendingAt)/1000)*RATE_PER_SECOND);
+}
+function render(){
+ const p=currentPending(), claimed=Number(state.claimed_gram||0);
+ $('pending').textContent=fmt(p);
+ $('claimedBalance').textContent=fmt(claimed);
+ $('walletGram').textContent=fmt(claimed);
+ $('walletPending').textContent=fmt(p);
+ $('refCount').textContent=state.referral_count||0;
+ $('refRewards').textContent=fmt(state.referral_earned||0);
+ $('claimBtn').disabled=!miningStarted;
+ $('gate').style.display=miningStarted?'none':'block';
+ $('notice').textContent=miningStarted?'Cloud mining simulation · 0.8 GRAM / day · Minimum claim: 0.015 GRAM':'Join the news channel to unlock mining.';
+}
+async function refresh(){
+ try{
+  state=await api('/api/me');
+  pendingBase=Number(state.pending_gram||0);pendingAt=Date.now();miningStarted=!!state.mining_started;
+  render();
+  const link=await api('/api/referral-link');$('refLink').value=link.url;
+ }catch(e){
+  $('gateStatus').textContent=e.message;
+  $('notice').textContent=e.message;
+  console.error(e);
+ }
+}
+async function startMining(){
+ const btn=$('verifyBtn');btn.disabled=true;$('gateStatus').textContent='Checking your channel subscription…';
+ try{
+  const result=await api('/api/start-mining','POST',{});
+  state=result;pendingBase=Number(result.pending_gram||0);pendingAt=Date.now();miningStarted=true;
+  $('gateStatus').textContent='';render();
+  alert('Subscription verified. Mining started!');
+ }catch(e){$('gateStatus').textContent=e.message;}
+ finally{btn.disabled=false;}
+}
+async function claim(){
+ try{
+  const result=await api('/api/claim','POST',{});
+  state=result;pendingBase=Number(result.pending_gram||0);pendingAt=Date.now();render();
+  alert(result.message||'Claim successful.');
+ }catch(e){alert(e.message);}
+}
+function showWithdrawNotice(){alert('Withdrawals are not enabled yet. No real cryptocurrency transfers are available.');}
+function tab(name,el){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ $('home').style.display=name==='home'?'block':'none';
+ if(name!=='home')$(name).classList.add('active');
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
+}
+function copyRef(){
+ const input=$('refLink');
+ if(!input.value)return;
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(input.value).then(()=>alert('Referral link copied!'));
+ else{input.select();document.execCommand('copy');alert('Referral link copied!');}
+}
+const g=$('blades');
+for(let i=0;i<10;i++){
+ let group=document.createElementNS('http://www.w3.org/2000/svg','g');
+ group.setAttribute('transform','rotate('+(i*36)+')');
+ group.innerHTML='<path d="M 0,-18 C 15,-45 58,-87 94,-102 C 112,-67 91,-28 43,-8 C 22,1 10,0 0,-18 Z" fill="url(#blade)" stroke="#e4baff" stroke-width="2"/><path d="M 8,-22 C 28,-49 61,-76 83,-88" fill="none" stroke="#f1d9ff" stroke-width="3" opacity=".7"/>';
+ g.appendChild(group);
+}
+refresh();
+setInterval(()=>{render();},100);
+setInterval(refresh,15000);
+</script></body></html>
