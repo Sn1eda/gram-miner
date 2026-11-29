@@ -80,6 +80,8 @@ corepack pnpm build             # → dist/ (index.html, assets/)
 
 Vendor code is split into stable chunks (`react`, `tonconnect`, `vendor`) for long-term caching.
 
+The free deploy publishes `web/` as the Render static site `gram-miner-web` (https://gram-miner-web.onrender.com), defined in `render.free.yaml` in the backend repo. Render rebuilds it on every push to `main` that touches `web/`. `public/tonconnect-manifest.json` points at that URL. The backend runs on Render's free plan, which sleeps after 15 minutes without requests, so `.github/workflows/keep-alive.yml` pings `$API_URL/health` every 5 minutes (repository variable `API_URL`).
+
 ## Product notes
 
 - GRAM in the app is a closed in-game currency (stored as nano-GRAM, 1 GRAM = 10⁹), shown with the app's own coin mark — it is not the GRAM coin (formerly Toncoin). It buys servers and cannot be sold, withdrawn or exchanged for TON; there is deliberately no withdrawal UI and no price shown to players.

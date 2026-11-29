@@ -1,7 +1,5 @@
 {
-  "url": "https://gram-miner.example.com",
+  "url": "https://gram-miner-web.onrender.com",
   "name": "GRAM Miner",
-  "iconUrl": "https://gram-miner.example.com/icon-180.png",
-  "termsOfUseUrl": "https://gram-miner.example.com/terms",
-  "privacyPolicyUrl": "https://gram-miner.example.com/privacy"
+  "iconUrl": "https://gram-miner-web.onrender.com/icon-180.png"
 }
