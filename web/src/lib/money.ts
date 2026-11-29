@@ -1,6 +1,6 @@
 export { formatGram, formatGramAmount, formatGramLive, formatGramRate } from '../shared/units';
 
-const NANO_PER_TON = 1_000_000_000n;
+const NANO = 1_000_000_000n;
 const BP_ONE = 10_000;
 
 const THIN_SPACE = ' ';
@@ -10,11 +10,15 @@ const group = (digits: string): string => digits.replace(/\B(?=(\d{3})+(?!\d))/g
 export const minBig = (a: bigint, b: bigint): bigint => (a < b ? a : b);
 export const maxBig = (a: bigint, b: bigint): bigint => (a > b ? a : b);
 
-export function formatTon(nanoTon: bigint, maxFraction = 3): string {
-  const whole = group((nanoTon / NANO_PER_TON).toString());
-  const fraction = (nanoTon % NANO_PER_TON).toString().padStart(9, '0').slice(0, maxFraction).replace(/0+$/, '');
+function formatNano(value: bigint, maxFraction: number): string {
+  const whole = group((value / NANO).toString());
+  const fraction = (value % NANO).toString().padStart(9, '0').slice(0, maxFraction).replace(/0+$/, '');
   return fraction ? `${whole}.${fraction}` : whole;
 }
+
+export const formatTon = (nanoTon: bigint, maxFraction = 3): string => formatNano(nanoTon, maxFraction);
+
+export const formatGramShort = (ng: bigint): string => formatNano(ng, 4);
 
 function decimalBp(bp: number, scale: number): string {
   const whole = Math.trunc(bp / scale);

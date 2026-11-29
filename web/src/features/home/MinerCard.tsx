@@ -18,7 +18,6 @@ import type { StateDto } from '../../shared/contracts';
 import { applyCollect, serverNow } from '../../state/game';
 import { toast } from '../../state/toast';
 import { GrowthChart } from './GrowthChart';
-import { miningLocked } from './ChannelCard';
 import { EnergyMeter } from './EnergyMeter';
 import { TapTurbine } from './TapTurbine';
 
@@ -41,18 +40,14 @@ interface MinerCardProps {
 export function MinerCard({ state, turbine }: MinerCardProps) {
   const { t, locale } = useI18n();
   const { mining, tap, servers, starter } = state;
-  const locked = miningLocked(state);
-  const active = !mining.coldStart && !locked;
+  const active = !mining.coldStart;
   const rate = BigInt(mining.rateNg);
-  const status = locked ? 'locked' : active ? 'active' : 'idle';
 
   return (
     <section className={active ? 'card miner-card is-active' : 'card miner-card'}>
       <header className="miner-head">
         <h2>{t('home.minerTitle')}</h2>
-        <span className={{ locked: 'badge warn', active: 'badge good', idle: 'badge' }[status]}>
-          {{ locked: t('home.statusLocked'), active: t('home.statusActive'), idle: t('home.statusIdle') }[status]}
-        </span>
+        <span className={active ? 'badge good' : 'badge'}>{active ? t('home.statusActive') : t('home.statusIdle')}</span>
         {active && <span className="miner-rate num">{formatGramRate(rate, locale)}</span>}
       </header>
 
@@ -61,15 +56,7 @@ export function MinerCard({ state, turbine }: MinerCardProps) {
           <TapTurbine state={state} turbine={turbine} />
           {active && <span className="tap-hint">✦ {t('home.tapHint')}</span>}
         </div>
-        {locked ? (
-          <div className="miner-panel miner-idle miner-locked">
-            <b>{t('home.lockedTitle')}</b>
-            <p>{t('home.lockedText')}</p>
-            {BigInt(mining.pendingNg) > 0n && (
-              <small className="num">{t('home.lockedStorage', { amount: formatGramAmount(BigInt(mining.pendingNg)) })}</small>
-            )}
-          </div>
-        ) : active ? (
+        {active ? (
           <StoragePanel state={state} onCollected={() => turbine.current?.burst()} />
         ) : (
           <div className="miner-panel miner-idle">
@@ -82,7 +69,7 @@ export function MinerCard({ state, turbine }: MinerCardProps) {
         )}
       </div>
 
-      {(active || (locked && !mining.coldStart)) && <GrowthChart userId={state.user.id} mining={mining} paused={locked} />}
+      {active && <GrowthChart userId={state.user.id} mining={mining} />}
 
       {active && (
         <>

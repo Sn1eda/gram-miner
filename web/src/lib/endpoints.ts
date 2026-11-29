@@ -5,17 +5,17 @@ import {
   zCollectResult,
   zConnectPayload,
   zConnectResult,
-  zContactResult,
   zInvoiceStatus,
   zReferralsDto,
   zStarterClaimResult,
   zStateDto,
   zTapResult,
   zTonInvoiceResult,
+  zWithdrawResult,
   type BuyServerBody,
   type ConnectBody,
-  type ContactBody,
   type TonInvoiceBody,
+  type WithdrawBody,
 } from '../shared/contracts';
 import { request } from './api';
 
@@ -31,5 +31,5 @@ export const endpoints = {
   claim: (id: string) => request(zClaimResult, API.claim(id), { method: 'POST' }),
   connectPayload: () => request(zConnectPayload, API.connectPayload),
   connect: (body: ConnectBody) => request(zConnectResult, API.connect, { method: 'POST', body }),
-  contact: (body: ContactBody) => request(zContactResult, API.contact, { method: 'POST', body }),
+  withdraw: (body: WithdrawBody) => request(zWithdrawResult, API.withdraw, { method: 'POST', body }),
 };

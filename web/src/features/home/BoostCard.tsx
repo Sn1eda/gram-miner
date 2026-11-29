@@ -24,9 +24,10 @@ export function BoostCard({ state }: { state: StateDto }) {
   const tier = tiers.find((candidate) => candidate.id === Math.min(4, best + 1));
   if (!tier) return null;
 
-  const minedBase = BigInt(mining.baseRateNg) + (starter.active ? BigInt(starter.baseNg) : 0n);
-  const now = effectiveRate(minedBase, mining.difficultyBp, mining.multBp);
-  const next = effectiveRate(minedBase + BigInt(tier.baseNg), mining.difficultyBp, mining.multBp);
+  const paidBase = BigInt(mining.baseRateNg);
+  const free = starter.active ? BigInt(starter.rateNg) : 0n;
+  const now = effectiveRate(paidBase, mining.difficultyBp, mining.multBp) + free;
+  const next = effectiveRate(paidBase + BigInt(tier.baseNg), mining.difficultyBp, mining.multBp) + free;
   const tierDaily = effectiveRate(BigInt(tier.baseNg), mining.difficultyBp, mining.multBp) * 86_400n;
   const faster = now > 0n ? (Number(next) / Number(now)).toFixed(1) : null;
 

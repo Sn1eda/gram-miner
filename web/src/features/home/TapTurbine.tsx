@@ -12,7 +12,6 @@ import type { StateDto } from '../../shared/contracts';
 import { applyTap, game, refreshState, serverNow } from '../../state/game';
 import { recordTap } from '../../state/taps';
 import { toast } from '../../state/toast';
-import { miningLocked } from './ChannelCard';
 import { useTapper } from './useTapper';
 
 const BP_ONE = 10_000;
@@ -34,8 +33,7 @@ export function TapTurbine({ state, turbine }: TapTurbineProps) {
   const now = useNow();
   const lastToastAt = useRef(0);
   const { mining, tap } = state;
-  const locked = miningLocked(state);
-  const active = !mining.coldStart && !locked;
+  const active = !mining.coldStart;
   const drained = active && projectEnergy(tap, now).energy < 1;
   const combo = active ? activeCombo(tap, now) : 0;
 
@@ -66,11 +64,6 @@ export function TapTurbine({ state, turbine }: TapTurbineProps) {
   function onPress(x: number, y: number) {
     const current = game.get().state;
     if (!current) return;
-    if (miningLocked(current)) {
-      turbine.current?.deny();
-      say(t('gate.locked'));
-      return;
-    }
     if (current.mining.coldStart) return;
     sound.unlock();
     const at = serverNow();
@@ -87,7 +80,7 @@ export function TapTurbine({ state, turbine }: TapTurbineProps) {
   }
 
   return (
-    <Turbine ref={turbine} mining={active} power={turbinePower(mining.rateNg)} drained={drained} locked={locked} onPress={onPress}>
+    <Turbine ref={turbine} mining={active} power={turbinePower(mining.rateNg)} drained={drained} onPress={onPress}>
       {combo > 0 && (
         <div
           key={tap.lastTapAt}

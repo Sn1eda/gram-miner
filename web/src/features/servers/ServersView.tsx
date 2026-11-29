@@ -5,6 +5,7 @@ import { formatGramRate } from '../../lib/money';
 import { formatDate } from '../../lib/time';
 import type { StateDto } from '../../shared/contracts';
 import { useState } from 'react';
+import { FreeServerCard } from '../starter/FreeServerCard';
 import { PurchaseSheets } from './PaymentSheet';
 import { TierCard } from './TierCard';
 import { usePurchase, type TierId } from './usePurchase';
@@ -34,6 +35,7 @@ export function ServersView({ state }: { state: StateDto }) {
       </div>
 
       <div className="tier-list">
+        {state.starter.enabled && <FreeServerCard starter={state.starter} />}
         {state.tiers.map((tier) => (
           <TierCard
             key={tier.id}

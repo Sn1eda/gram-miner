@@ -25,9 +25,9 @@ export const decelerate = (progress: number): number => 1 - (1 - progress) ** 4;
 export type CellTone = 'low' | 'base' | 'good' | 'great' | 'top';
 
 export function cellTone(multBp: number): CellTone {
-  if (multBp >= 100_000) return 'top';
-  if (multBp >= 40_000) return 'great';
-  if (multBp >= 20_000) return 'good';
-  if (multBp >= 10_000) return 'base';
+  if (multBp >= 20_000) return 'top';
+  if (multBp >= 18_000) return 'great';
+  if (multBp >= 15_000) return 'good';
+  if (multBp >= 12_000) return 'base';
   return 'low';
 }

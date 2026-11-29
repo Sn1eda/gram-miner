@@ -5,7 +5,7 @@ import { useI18n } from "../../i18n";
 import { projectPending, snapshot } from "../../lib/mining";
 import { GramAmount } from "../../components/GramAmount";
 import type { StateDto } from "../../shared/contracts";
-import { ManagerContactCard } from "./ManagerContactCard";
+import { WithdrawCard } from "./WithdrawCard";
 
 export function WalletView({ state }: { state: StateDto }) {
   const { t } = useI18n();
@@ -32,7 +32,9 @@ export function WalletView({ state }: { state: StateDto }) {
         </div>
       </div>
 
-      {state.features.managerContact && <ManagerContactCard />}
+      {state.features.withdrawals && (
+        <WithdrawCard bankedNg={state.mining.bankedNg} minNg={state.withdrawal.minNg} />
+      )}
     </section>
   );
 }

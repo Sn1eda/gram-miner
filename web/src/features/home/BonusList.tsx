@@ -3,7 +3,7 @@ import { navigate } from '../../app/navigation';
 import { Icon } from '../../components/Icon';
 import type { IconName } from '../../components/icon-paths';
 import { useI18n } from '../../i18n';
-import { formatGramAmount } from '../../lib/money';
+import { formatGramShort } from '../../lib/money';
 import type { StateDto } from '../../shared/contracts';
 
 interface BonusRowProps {
@@ -48,8 +48,8 @@ export function BonusList({ state }: { state: StateDto }) {
       {starter.enabled && starter.active && (
         <BonusRow
           icon="gift"
-          title={t('starter.title')}
-          text={t('starter.active', { amount: formatGramAmount(BigInt(starter.dailyNg)) })}
+          title={t('free.title')}
+          text={t('free.bonus', { amount: formatGramShort(BigInt(starter.dailyNg)) })}
           trailing={<Icon name="check" className="bonus-done" />}
         />
       )}

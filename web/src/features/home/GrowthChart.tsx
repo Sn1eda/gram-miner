@@ -126,14 +126,13 @@ function prefill(model: ActivityModel, now: number, mining: boolean): ActivityPo
 interface GrowthChartProps {
   userId: number;
   mining: MiningDto;
-  paused: boolean;
 }
 
-export function GrowthChart({ userId, mining, paused }: GrowthChartProps) {
+export function GrowthChart({ userId, mining }: GrowthChartProps) {
   const { t } = useI18n();
   const key = `kopalnya:growth:${userId}`;
   const model = useMemo(() => snapshot(mining), [mining]);
-  const minesNow = !paused && model.rateNg > 0n;
+  const minesNow = model.rateNg > 0n;
   const [points, setPoints] = useState<Point[]>(() => readStored(key));
   const storedAt = useRef(0);
   const [activityModel] = useState(() => new ActivityModel());
@@ -190,7 +189,7 @@ export function GrowthChart({ userId, mining, paused }: GrowthChartProps) {
   const last = points.at(-1)!;
   const now = last.t;
   const windowStart = now - WINDOW_MS;
-  const passive = paused ? 0 : Number(model.rateNg) / 1000;
+  const passive = Number(model.rateNg) / 1000;
   const baseline = projectPending(model, now) >= model.capNg ? 0 : passive;
   const first = points[0]!;
   const real: Point[] =
@@ -200,7 +199,7 @@ export function GrowthChart({ userId, mining, paused }: GrowthChartProps) {
   const growth = last.ng - real[0]!.ng;
   const perHour = BigInt(Math.round(pace(real, baseline) * 3_600_000));
   const clock = serverNow();
-  const hot = !paused && taps.some((time) => clock - time < HOT_MS);
+  const hot = taps.some((time) => clock - time < HOT_MS);
 
   const end = activity.at(-1)!.t;
   const start = end - WINDOW_MS;
@@ -221,11 +220,7 @@ export function GrowthChart({ userId, mining, paused }: GrowthChartProps) {
     <div className={hot ? 'balance-chart is-hot' : 'balance-chart'}>
       <div className="balance-chart-head">
         <span>{t('chart.title')}</span>
-        {paused ? (
-          <span className="balance-chart-paused">{t('chart.paused')}</span>
-        ) : (
-          <span className={hot ? 'balance-chart-total num is-hot' : 'balance-chart-total num'}>{formatGramLive(last.ng)}</span>
-        )}
+        <span className={hot ? 'balance-chart-total num is-hot' : 'balance-chart-total num'}>{formatGramLive(last.ng)}</span>
       </div>
 
       <div className="balance-chart-plot is-activity" aria-hidden="true">
@@ -246,7 +241,7 @@ export function GrowthChart({ userId, mining, paused }: GrowthChartProps) {
           <path d={line} className="balance-chart-line" vectorEffect="non-scaling-stroke" />
         </svg>
         <i
-          className={['balance-chart-dot', paused && 'is-paused', hot && 'is-hot'].filter(Boolean).join(' ')}
+          className={hot ? 'balance-chart-dot is-hot' : 'balance-chart-dot'}
           style={{ left: `${(x(tip) / WIDTH) * 100}%`, top: `${(y(tip) / HEIGHT) * 100}%` }}
         />
       </div>

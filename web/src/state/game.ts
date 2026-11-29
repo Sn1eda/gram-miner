@@ -57,7 +57,7 @@ export function applyTap(result: TapResult): void {
 export function applyStarter(result: StarterClaimResult): void {
   game.set((current) =>
     current.state
-      ? { ...current, state: { ...current.state, starter: result.starter, channel: result.channel, mining: result.mining } }
+      ? { ...current, state: { ...current.state, starter: result.starter, mining: result.mining } }
       : current,
   );
 }

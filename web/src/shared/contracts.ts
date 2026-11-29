@@ -49,14 +49,9 @@ export const zFeatures = z.object({
   jackpot: z.boolean(),
   referralRewards: z.boolean(),
   managerContact: z.boolean(),
+  withdrawals: z.boolean(),
 });
 export type Features = z.infer<typeof zFeatures>;
-
-export const zReferralRates = z.object({
-  firstFiveBp: z.number().int().min(0).max(10_000),
-  upToTwentyBp: z.number().int().min(0).max(10_000),
-  restBp: z.number().int().min(0).max(10_000),
-});
 
 export const zServerSource = z.enum(['STARS', 'CRYPTO', 'TON', 'GRAM']);
 export const zInvoiceState = z.enum(['NEW', 'CONFIRMING', 'PAID', 'EXPIRED', 'REFUNDED']);
@@ -122,24 +117,20 @@ export const zTapDto = z.object({
 });
 export type TapDto = z.infer<typeof zTapDto>;
 
-/** The Telegram channel every player must be in to mine; `member` is the last confirmed membership. */
-export const zChannelDto = z.object({
-  required: z.boolean(),
-  url: z.url().nullable(),
-  member: z.boolean(),
-});
-export type ChannelDto = z.infer<typeof zChannelDto>;
-
 /**
- * Free starter server for being in the required Telegram channel. `enabled` is false when no channel
- * is configured; `active` is false until claimed and while the player is out of the channel.
+ * Free starter server for being in the Telegram channel. `enabled` is false when no channel
+ * is configured; `active` is false until claimed, while the player is out of the channel and after it expires.
  */
 export const zStarterDto = z.object({
   enabled: z.boolean(),
+  channelUrl: z.url().nullable(),
+  member: z.boolean(),
   claimed: z.boolean(),
   active: z.boolean(),
-  baseNg: zMoney,
-  /** What the starter mines per day right now: base × difficulty × bonuses. */
+  expired: z.boolean(),
+  expiresAt: zIso.nullable(),
+  durationSeconds: z.number().int(),
+  rateNg: zMoney,
   dailyNg: zMoney,
 });
 export type StarterDto = z.infer<typeof zStarterDto>;
@@ -157,7 +148,6 @@ export const zStateDto = z.object({
   }),
   mining: zMiningDto,
   tap: zTapDto,
-  channel: zChannelDto,
   starter: zStarterDto,
   slots: z.object({ used: z.number().int(), limit: z.number().int(), max: z.number().int() }),
   servers: z.array(zServerDto),
@@ -179,6 +169,7 @@ export const zStateDto = z.object({
     nextDrawAt: zIso,
     lastWinner: z.object({ name: z.string(), amountNg: zMoney, at: zIso }).nullable(),
   }),
+  withdrawal: z.object({ minNg: zMoney }),
   features: zFeatures,
 });
 export type StateDto = z.infer<typeof zStateDto>;
@@ -201,7 +192,6 @@ export type TapResult = z.infer<typeof zTapResult>;
 
 export const zStarterClaimResult = z.object({
   starter: zStarterDto,
-  channel: zChannelDto,
   mining: zMiningDto,
 });
 export type StarterClaimResult = z.infer<typeof zStarterClaimResult>;
@@ -271,14 +261,14 @@ export const zReferralsDto = z.object({
   link: z.url(),
   appLink: z.url(),
   refCount: z.number().int(),
-  nextRateBp: z.number().int(),
+  boxBaseNg: zMoney,
+  boxMaxNg: zMoney,
   refBonusBp: z.number().int(),
   comboBp: z.number().int(),
   nextComboBp: z.number().int(),
   comboExpiresAt: zIso.nullable(),
   pityEvery: z.number().int(),
   nextIsPity: z.boolean(),
-  rates: zReferralRates,
   odds: z.array(z.object({ weight: z.number().int(), multBp: z.number().int() })),
   rewards: z.array(zRewardDto),
   feed: z.array(zFeedItem),
@@ -325,6 +315,19 @@ export type ContactBody = z.infer<typeof zContactBody>;
 export const zContactResult = z.object({ id: z.number().int(), createdAt: zIso });
 export type ContactResult = z.infer<typeof zContactResult>;
 
+export const TON_ADDRESS_PATTERN = /^(?:[A-Za-z0-9_+/-]{48}|-?\d{1,3}:[0-9a-fA-F]{64})$/;
+
+export const zWithdrawBody = z.object({ address: z.string().trim().regex(TON_ADDRESS_PATTERN) });
+export type WithdrawBody = z.infer<typeof zWithdrawBody>;
+
+export const zWithdrawResult = z.object({
+  id: z.number().int(),
+  amountNg: zMoney,
+  bankedNg: zMoney,
+  createdAt: zIso,
+});
+export type WithdrawResult = z.infer<typeof zWithdrawResult>;
+
 export const API = {
   state: '/state',
   collect: '/collect',
@@ -338,4 +341,5 @@ export const API = {
   connectPayload: '/connect/payload',
   connect: '/connect',
   contact: '/contact',
+  withdraw: '/withdraw',
 } as const;

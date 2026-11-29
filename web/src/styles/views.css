@@ -92,6 +92,81 @@
   color: var(--text-2);
 }
 
+.tier-free {
+  --tier-glow: rgba(53, 212, 154, 0.16);
+  border-color: rgba(53, 212, 154, 0.3);
+}
+
+.tier-free .tier-badge {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.tier-free.is-paused {
+  --tier-glow: rgba(255, 210, 122, 0.12);
+  border-color: rgba(255, 210, 122, 0.3);
+}
+
+.tier-free.is-paused .tier-badge {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.tier-free.is-expired {
+  --tier-glow: transparent;
+  border-color: var(--line);
+  opacity: 0.7;
+}
+
+.tier-free.is-expired .tier-badge {
+  color: var(--text-3);
+  background: var(--surface-3);
+}
+
+.free-text {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.tier-free .btn {
+  margin-top: 14px;
+}
+
+.subscribe-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--blue-soft);
+  border: 1px solid rgba(42, 144, 255, 0.3);
+}
+
+.subscribe-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--blue);
+}
+
+.subscribe-alert p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.subscribe-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
 .server-row {
   display: flex;
   flex-wrap: wrap;
@@ -294,12 +369,41 @@
   white-space: nowrap;
 }
 
-.manager-contact .field {
+.withdraw .field {
   margin-top: 12px;
+  margin-bottom: 0;
 }
 
-.manager-contact .btn {
-  margin-top: 10px;
+.withdraw .field:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.withdraw .field[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.field-message {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+
+.field-message.is-error {
+  color: var(--danger);
+}
+
+.field-message .icon {
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+}
+
+.withdraw .btn {
+  margin-top: 12px;
 }
 
 .settings .list-row {

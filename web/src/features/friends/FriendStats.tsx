@@ -1,7 +1,7 @@
 import { useCountdownText } from '../../components/Countdown';
 import { Icon } from '../../components/Icon';
 import { useI18n } from '../../i18n';
-import { formatMult, formatPercent } from '../../lib/money';
+import { formatGramShort, formatMult, formatPercent } from '../../lib/money';
 import type { ReferralsDto } from '../../shared/contracts';
 
 const BP_ONE = 10_000;
@@ -19,8 +19,13 @@ export function FriendStats({ referrals }: { referrals: ReferralsDto }) {
           <b className="num">{referrals.refCount}</b>
         </div>
         <div className="list-row">
-          <span>{t('friends.nextRate')}</span>
-          <b className="num">{formatPercent(referrals.nextRateBp)}</b>
+          <span>{t('friends.boxReward')}</span>
+          <b className="num">
+            {t('friends.boxRewardValue', {
+              min: formatGramShort(BigInt(referrals.boxBaseNg)),
+              max: formatGramShort(BigInt(referrals.boxMaxNg)),
+            })}
+          </b>
         </div>
         <div className="list-row">
           <span>{t('friends.bonus')}</span>
