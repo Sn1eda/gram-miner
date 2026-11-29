@@ -1,0 +1,29 @@
+:root {
+  --bg: #0d1218;
+  --surface: #141b24;
+  --surface-2: #1a232e;
+  --surface-3: #222d3a;
+  --line: rgba(255, 255, 255, 0.06);
+  --line-strong: rgba(255, 255, 255, 0.1);
+  --text: #f3f6f9;
+  --text-2: #a3b0bf;
+  --text-3: #6f7d8d;
+  --blue: #087ef5;
+  --blue-hover: #2a90ff;
+  --blue-soft: rgba(8, 126, 245, 0.14);
+  --purple: #9c36ff;
+  --purple-light: #d6a8ff;
+  --purple-soft: rgba(157, 53, 255, 0.16);
+  --green: #35d49a;
+  --green-soft: rgba(53, 212, 154, 0.14);
+  --green-btn: #13946a;
+  --green-btn-hover: #17a678;
+  --amber: #ffd27a;
+  --amber-soft: rgba(255, 210, 122, 0.14);
+  --danger: #ff8a8a;
+  --danger-soft: rgba(255, 138, 138, 0.12);
+  --radius: 16px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+}

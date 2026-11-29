@@ -1,0 +1,341 @@
+.slots {
+  margin-top: 16px;
+}
+
+.slots-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  color: var(--text-2);
+}
+
+.slots-head b {
+  color: var(--text);
+}
+
+.slots .caption {
+  margin-top: 10px;
+}
+
+.tier-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tier {
+  padding: 16px;
+  background:
+    radial-gradient(130% 120% at 0% 0%, var(--tier-glow, rgba(8, 126, 245, 0.1)), transparent 60%),
+    var(--surface);
+}
+
+.tier[data-tier="2"] {
+  --tier-glow: rgba(53, 212, 154, 0.1);
+}
+
+.tier[data-tier="3"] {
+  --tier-glow: rgba(157, 53, 255, 0.14);
+}
+
+.tier[data-tier="4"] {
+  --tier-glow: rgba(255, 210, 122, 0.14);
+}
+
+.tier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tier-badge {
+  padding: 6px 11px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--surface-3);
+}
+
+.tier-rate {
+  display: grid;
+  justify-items: end;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.tier-rate b {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.tier-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.tier-actions .btn {
+  min-height: 46px;
+  padding: 8px 22px;
+  font-size: 14px;
+}
+
+.tier-prices {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.server-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  color: var(--text);
+}
+
+.server-row .icon {
+  color: var(--blue-hover);
+}
+
+.server-row small {
+  flex-basis: 100%;
+  padding-left: 28px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.invite-field {
+  margin-top: 14px;
+  text-overflow: ellipsis;
+}
+
+.rank-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rank-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 14px;
+  color: var(--purple-light);
+  background: var(--purple-soft);
+}
+
+.rank-name {
+  font-size: 17px;
+}
+
+.rank-perks {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  text-align: right;
+}
+
+.rank-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.rank-foot b {
+  color: var(--text-2);
+}
+
+.combo-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.combo-label .icon {
+  color: var(--text-3);
+}
+
+.combo-label .icon.combo-hot {
+  color: #ff9d5c;
+  --duo-opacity: 0.45;
+}
+
+.rewards,
+.feed,
+.rules {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reward {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.reward + .reward {
+  margin-top: 8px;
+}
+
+.reward-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 12px;
+  color: var(--text-3);
+  background: var(--surface-3);
+}
+
+.reward[data-state="CLAIMABLE"] {
+  border-color: rgba(157, 53, 255, 0.4);
+}
+
+.reward[data-state="CLAIMABLE"] .reward-icon {
+  color: var(--purple-light);
+  background: var(--purple-soft);
+  animation: glow-pulse 2.4s ease-in-out infinite;
+}
+
+.reward[data-state="LATE"] .reward-icon {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.reward[data-state="CLAIMED"] .reward-icon {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.reward[data-state="EXPIRED"],
+.reward[data-state="VOID"] {
+  opacity: 0.5;
+}
+
+.reward-body {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.reward-body b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reward-status {
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.reward[data-state="LATE"] .reward-status {
+  color: var(--amber);
+}
+
+.btn.reward-open {
+  min-height: 38px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.feed-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.feed li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 2px;
+  font-size: 13.5px;
+  color: var(--text-2);
+}
+
+.feed li + li {
+  border-top: 1px solid var(--line);
+}
+
+.feed li .icon {
+  color: var(--blue-hover);
+}
+
+.feed li span {
+  flex: 1;
+}
+
+.feed time {
+  font-size: 12px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.manager-contact .field {
+  margin-top: 12px;
+}
+
+.manager-contact .btn {
+  margin-top: 10px;
+}
+
+.settings .list-row {
+  cursor: default;
+}
+
+.setting-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+
+.setting-label .icon {
+  color: var(--blue-hover);
+}
+
+.rules li {
+  position: relative;
+  padding: 10px 0 10px 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.rules li + li {
+  border-top: 1px solid var(--line);
+}
+
+.rules li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 18px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--purple);
+}

@@ -1,0 +1,35 @@
+import {
+  API,
+  zBuyServerResult,
+  zClaimResult,
+  zCollectResult,
+  zConnectPayload,
+  zConnectResult,
+  zContactResult,
+  zInvoiceStatus,
+  zReferralsDto,
+  zStarterClaimResult,
+  zStateDto,
+  zTapResult,
+  zTonInvoiceResult,
+  type BuyServerBody,
+  type ConnectBody,
+  type ContactBody,
+  type TonInvoiceBody,
+} from '../shared/contracts';
+import { request } from './api';
+
+export const endpoints = {
+  state: () => request(zStateDto, API.state),
+  collect: () => request(zCollectResult, API.collect, { method: 'POST' }),
+  tap: () => request(zTapResult, API.tap, { method: 'POST' }),
+  claimStarter: () => request(zStarterClaimResult, API.starterClaim, { method: 'POST' }),
+  buyServer: (body: BuyServerBody) => request(zBuyServerResult, API.buyServer, { method: 'POST', body }),
+  tonInvoice: (body: TonInvoiceBody) => request(zTonInvoiceResult, API.tonInvoice, { method: 'POST', body }),
+  invoice: (id: string) => request(zInvoiceStatus, API.invoice(id)),
+  referrals: () => request(zReferralsDto, API.referrals),
+  claim: (id: string) => request(zClaimResult, API.claim(id), { method: 'POST' }),
+  connectPayload: () => request(zConnectPayload, API.connectPayload),
+  connect: (body: ConnectBody) => request(zConnectResult, API.connect, { method: 'POST', body }),
+  contact: (body: ContactBody) => request(zContactResult, API.contact, { method: 'POST', body }),
+};

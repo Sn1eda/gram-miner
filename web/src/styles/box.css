@@ -1,0 +1,197 @@
+.box-from {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.box-closed {
+  display: grid;
+  place-items: center;
+  height: 150px;
+  margin: 14px 0;
+}
+
+.box-gift {
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+  color: var(--purple-light);
+  background: radial-gradient(circle at 35% 25%, rgba(214, 168, 255, 0.35), rgba(157, 53, 255, 0.18) 60%, rgba(157, 53, 255, 0.06));
+  border: 1px solid rgba(214, 168, 255, 0.35);
+  animation: float 3.5s ease-in-out infinite, glow-pulse 2.4s ease-in-out infinite;
+}
+
+.box-gift .icon {
+  width: 52px;
+  height: 52px;
+  --duo-opacity: 0.45;
+}
+
+.reel {
+  --cell: 78px;
+  position: relative;
+  height: 96px;
+  margin: 18px 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.reel.is-landed {
+  animation: shake 0.45s var(--ease);
+}
+
+.reel-track {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  display: flex;
+  gap: 8px;
+  will-change: transform;
+}
+
+.reel-cell {
+  width: var(--cell);
+  height: 70px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 14px;
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  background: var(--surface-3);
+  transition: transform 0.3s var(--spring), box-shadow 0.3s ease;
+}
+
+.tone-base {
+  color: var(--text);
+}
+
+.tone-good {
+  color: var(--green);
+}
+
+.tone-great {
+  color: var(--blue-hover);
+}
+
+.tone-top {
+  color: var(--amber);
+}
+
+.reel-cell.tone-top {
+  background: linear-gradient(160deg, rgba(255, 210, 122, 0.22), var(--surface-3));
+}
+
+.reel-cell[data-stop] {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 2px var(--purple-light), 0 0 26px rgba(157, 53, 255, 0.55);
+}
+
+.reel-pointer,
+.reel-pointer::after {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  translate: -50% 0;
+  filter: drop-shadow(0 0 6px rgba(214, 168, 255, 0.9));
+}
+
+.reel-pointer {
+  top: 0;
+  border-top: 10px solid var(--purple-light);
+}
+
+.reel-pointer::after {
+  content: "";
+  top: 76px;
+  border-bottom: 10px solid var(--purple-light);
+}
+
+.box-result {
+  animation: rise-in 0.35s var(--ease) both;
+}
+
+.box-total {
+  font-size: 17px;
+  color: var(--purple-light) !important;
+}
+
+.box-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.box-badges:empty {
+  display: none;
+}
+
+.box-reward {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0 14px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--green);
+}
+
+.box-reward .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.box-odds {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.box-odds summary {
+  cursor: pointer;
+  color: var(--text-3);
+}
+
+.odds {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.odds th {
+  padding: 6px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--text-3);
+}
+
+.odds td {
+  padding: 8px 4px;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+.odds th:last-child,
+.odds td:last-child {
+  text-align: right;
+}
+
+.odds-mult {
+  font-weight: 800;
+}
