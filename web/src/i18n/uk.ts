@@ -222,7 +222,7 @@ export const uk: Messages = {
   "withdraw.belowMin": "Виведення доступне від {min} GRAM. На балансі: {balance} GRAM.",
   "withdraw.invalid": "Це не схоже на адресу гаманця GRAM.",
   "withdraw.send": "Вивести",
-  "withdraw.sent": "Заявку на виведення {amount} GRAM надіслано. Менеджер її опрацює.",
+  "withdraw.accepted": "Зачекайте: вашу заявку на виведення {amount} GRAM прийнято.",
 
   "more.title": "Більше",
   "more.lead": "Копальня · Telegram Mini App",

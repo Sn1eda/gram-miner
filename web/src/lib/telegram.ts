@@ -21,6 +21,7 @@ interface TelegramWebApp {
   openLink(url: string): void;
   openTelegramLink(url: string): void;
   openInvoice(url: string, callback: (status: InvoiceOutcome) => void): void;
+  showAlert(message: string, callback?: () => void): void;
   HapticFeedback: {
     impactOccurred(style: HapticImpact): void;
     notificationOccurred(type: HapticNotification): void;
@@ -94,6 +95,21 @@ export function openLink(url: string): void {
 
 export function shareLink(url: string, text: string): void {
   openLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`);
+}
+
+export function showAlert(message: string): Promise<void> {
+  return new Promise((resolve) => {
+    if (webApp && insideTelegram() && supports('6.2')) {
+      try {
+        webApp.showAlert(message, () => resolve());
+        return;
+      } catch (error) {
+        console.debug('[telegram]', error);
+      }
+    }
+    window.alert(message);
+    resolve();
+  });
 }
 
 export function openInvoice(url: string): Promise<InvoiceOutcome> {

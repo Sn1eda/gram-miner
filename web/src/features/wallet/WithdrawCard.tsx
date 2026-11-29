@@ -4,7 +4,7 @@ import { Icon } from '../../components/Icon';
 import { useI18n } from '../../i18n';
 import { endpoints } from '../../lib/endpoints';
 import { errorText } from '../../lib/errors';
-import { haptic } from '../../lib/telegram';
+import { haptic, showAlert } from '../../lib/telegram';
 import { zWithdrawBody } from '../../shared/contracts';
 import { NG_PER_GRAM, formatGramAmount } from '../../shared/units';
 import { applyBanked } from '../../state/game';
@@ -38,7 +38,7 @@ export function WithdrawCard({ bankedNg, minNg }: { bankedNg: string; minNg: str
       applyBanked(result.bankedNg);
       haptic.success();
       setAddress('');
-      toast(t('withdraw.sent', { amount: formatGramAmount(BigInt(result.amountNg)) }), 'success');
+      void showAlert(t('withdraw.accepted', { amount: formatGramAmount(BigInt(result.amountNg)) }));
     } catch (error) {
       haptic.error();
       toast(errorText(error, t), 'error');

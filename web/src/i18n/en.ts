@@ -219,7 +219,7 @@ export const en = {
   "withdraw.belowMin": "Withdrawals start at {min} GRAM. Your balance: {balance} GRAM.",
   "withdraw.invalid": "This is not a valid GRAM wallet address.",
   "withdraw.send": "Withdraw",
-  "withdraw.sent": "Withdrawal of {amount} GRAM requested. A manager will process it.",
+  "withdraw.accepted": "Please wait: your withdrawal request for {amount} GRAM has been accepted.",
 
   "more.title": "More",
   "more.lead": "Kopalnya · Telegram Mini App",
